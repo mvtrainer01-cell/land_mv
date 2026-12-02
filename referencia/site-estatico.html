@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MV Trainer - Método Derrete | Academia e Funcional em Betim - MG</title>
+    <meta name="description" content="Transforme seu corpo com o Método Derrete na MV Trainer. Musculação, Treinamento Funcional, Funcional Soccer e HIIT no bairro São João, Betim - MG. Aceitamos TotalPass TP 1+.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Oswald (Títulos fortes) & Inter (Leitura limpa) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Configuração Customizada do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        mv: {
+                            black: '#111111',
+                            dark: '#161616',
+                            card: '#1D1D1D',
+                            green: '#24C844',
+                            greenHover: '#1EB33B',
+                            greenDark: '#127A27'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Textura de bolinhas (halftone) na metade superior do lado preto, fiel ao layout aprovado */
+        .bg-halftone-top {
+            background-color: #111111;
+            background-image: radial-gradient(#242424 5.5px, transparent 5.5px);
+            background-size: 32px 32px;
+            background-position: 0 0;
+        }
+
+        /* Círculos concêntricos finos e detalhe lateral no fundo verde #24C844 */
+        .green-rings-bg {
+            background-color: #24C844;
+            background-image:
+                radial-gradient(circle at 66% 42%, transparent 15%, rgba(17, 17, 17, 0.35) 15.2%, rgba(17, 17, 17, 0.35) 15.5%, transparent 15.7%),
+                radial-gradient(circle at 66% 42%, transparent 29%, rgba(17, 17, 17, 0.35) 29.2%, rgba(17, 17, 17, 0.35) 29.5%, transparent 29.7%),
+                radial-gradient(circle at 66% 42%, transparent 43%, rgba(17, 17, 17, 0.35) 43.2%, rgba(17, 17, 17, 0.35) 43.5%, transparent 43.7%),
+                radial-gradient(circle at 66% 42%, transparent 57%, rgba(17, 17, 17, 0.35) 57.2%, rgba(17, 17, 17, 0.35) 57.5%, transparent 57.7%);
+        }
+
+        /* Sombra suave de profundidade para destacar a foto recortada do Vinicius no topo */
+        .vini-hero-shadow {
+            filter: drop-shadow(-14px 12px 24px rgba(17, 17, 17, 0.38)) contrast(1.04) saturate(1.06);
+        }
+
+        /* Animação suave de entrada */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.7s ease-out forwards;
+        }
+
+        /* Pulso sutil para botão WhatsApp */
+        @keyframes pulse-green {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(36, 200, 68, 0.6); }
+            50% { box-shadow: 0 0 0 12px rgba(36, 200, 68, 0); }
+        }
+        .whatsapp-pulse {
+            animation: pulse-green 2.5s infinite;
+        }
+    </style>
+</head>
+<body class="bg-mv-black text-white font-sans antialiased selection:bg-mv-green selection:text-mv-black overflow-x-hidden">
+
+    <!-- ==================== HERO SECTION / TOPO EXATO AO MODELO APROVADO ==================== -->
+    <header id="inicio" class="relative min-h-screen flex flex-col lg:flex-row overflow-hidden bg-mv-black">
+
+        <!-- LADO ESQUERDO (50%): FUNDO PRETO #111111 + HALFTONE SUPERIOR + LOGO PEQUENA TOPO + LOGO GRANDE CENTRAL + BOTÃO SPLIT -->
+        <div class="w-full lg:w-1/2 bg-mv-black relative flex flex-col justify-between px-6 sm:px-12 lg:px-14 pt-6 pb-10 lg:py-8 min-h-[480px] sm:min-h-[560px] lg:min-h-screen z-10">
+
+            <!-- Camada de Halftone apenas na metade superior (idêntico à imagem aprovada) -->
+            <div class="absolute inset-x-0 top-0 h-[48%] bg-halftone-top pointer-events-none opacity-95"></div>
+
+            <!-- Topo Esquerdo: Mini Logo Branca + Botão Menu Mobile -->
+            <div class="relative z-20 flex items-center justify-between">
+                <a href="#inicio" class="inline-flex items-center gap-2.5 group" aria-label="MV Trainer Método Derrete">
+                    <svg class="w-36 sm:w-44 h-auto text-white" viewBox="0 0 320 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Haltere Esquerdo -->
+                        <rect x="6" y="34" width="7" height="32" rx="3.5" fill="currentColor"/>
+                        <rect x="16" y="25" width="9" height="50" rx="4.5" fill="currentColor"/>
+                        <rect x="28" y="16" width="11" height="68" rx="5" fill="currentColor"/>
+                        <rect x="39" y="45" width="10" height="10" fill="currentColor"/>
+                        <!-- Arcos + Monograma MV -->
+                        <path d="M76 14C58 17 47 32 47 50C47 68 58 83 76 86" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+                        <path d="M90 14C108 17 119 32 119 50C119 68 108 83 90 86" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+                        <path d="M61 68V30L83 54L105 30V49L85 70" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Haltere Direito -->
+                        <rect x="117" y="45" width="10" height="10" fill="currentColor"/>
+                        <rect x="127" y="16" width="11" height="68" rx="5" fill="currentColor"/>
+                        <rect x="141" y="25" width="9" height="50" rx="4.5" fill="currentColor"/>
+                        <rect x="153" y="34" width="7" height="32" rx="3.5" fill="currentColor"/>
+                        <!-- Texto Lateral -->
+                        <text x="172" y="54" fill="currentColor" font-family="'Oswald', sans-serif" font-weight="700" font-size="33" letter-spacing="3">TRAINER</text>
+                        <text x="173" y="76" fill="currentColor" font-family="'Oswald', sans-serif" font-weight="700" font-size="16.5" letter-spacing="1.5">MÉTODO DERRETE</text>
+                    </svg>
+                </a>
+
+                <button id="mobile-menu-btn" aria-label="Abrir menu" class="lg:hidden bg-white text-mv-black p-3 rounded-lg shadow-md">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Menu Mobile Dropdown -->
+            <div id="mobile-menu" class="hidden lg:hidden absolute left-6 right-6 sm:left-12 sm:right-12 top-20 sm:top-24 z-40 bg-mv-dark border border-white/15 rounded-xl p-5 space-y-3 shadow-2xl">
+                <a href="#inicio" class="mobile-link block text-xs font-bold uppercase tracking-widest text-white hover:text-mv-green py-1.5">Início</a>
+                <a href="#sobre" class="mobile-link block text-xs font-bold uppercase tracking-widest text-white hover:text-mv-green py-1.5">Sobre o Vini</a>
+                <a href="#modalidades" class="mobile-link block text-xs font-bold uppercase tracking-widest text-white hover:text-mv-green py-1.5">Modalidades</a>
+                <a href="#horarios" class="mobile-link block text-xs font-bold uppercase tracking-widest text-white hover:text-mv-green py-1.5">Horários</a>
+                <a href="#localizacao" class="mobile-link block text-xs font-bold uppercase tracking-widest text-white hover:text-mv-green py-1.5">Contato</a>
+                <a href="https://wa.me/5531997928624?text=Ol%C3%A1%20Vini!%20Vim%20pelo%20site%20e%20quero%20conhecer%20a%20MV%20Trainer!" target="_blank" rel="noopener noreferrer"
+                   class="flex items-center justify-center gap-2 bg-mv-green text-mv-black font-bold py-3 rounded-lg uppercase text-xs tracking-wider mt-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Agendar Aula
+                </a>
+            </div>
+
+            <!-- Centro Esquerdo: LOGO GIGANTE BRANCA EM DESTAQUE (Ocupando o centro da coluna preta) -->
+            <div class="relative z-20 my-auto py-8 flex flex-col items-center justify-center animate-fade-up">
+                <svg class="w-full max-w-[300px] sm:max-w-[440px] lg:max-w-[420px] xl:max-w-[500px] h-auto drop-shadow-2xl" viewBox="0 0 460 275" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MV Trainer Método Derrete">
+                    <!-- Haltere Esquerdo -->
+                    <path d="M44 86C44 81.5 47.5 78 52 78H56C58.5 78 60 80 60 82.5V127.5C60 130 58.5 132 56 132H52C47.5 132 44 128.5 44 124V86Z" fill="white"/>
+                    <path d="M65 70C65 64.5 69.5 60 75 60H81C84 60 86 62.5 86 65.5V144.5C86 147.5 84 150 81 150H75C69.5 150 65 145.5 65 140V70Z" fill="white"/>
+                    <path d="M92 54C92 47.5 97.5 42 104 42H113C117 42 120 45 120 49V161C120 165 117 168 113 168H104C97.5 168 92 162.5 92 156V54Z" fill="white"/>
+                    <rect x="120" y="97" width="22" height="16" fill="white"/>
+
+                    <!-- Arcos do Emblema Central -->
+                    <path d="M214 34C175 40 148 70 148 105C148 140 175 170 214 176" stroke="white" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M246 34C285 40 312 70 312 105C312 140 285 170 246 176" stroke="white" stroke-width="11" stroke-linecap="round"/>
+
+                    <!-- Monograma MV -->
+                    <path d="M179 144V62L230 116L281 62V104L235 151" stroke="white" stroke-width="15.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M218 133L254 96" stroke="#111111" stroke-width="5"/>
+
+                    <!-- Haltere Direito -->
+                    <rect x="318" y="97" width="22" height="16" fill="white"/>
+                    <path d="M340 49C340 45 343 42 347 42H356C362.5 42 368 47.5 368 54V156C368 162.5 362.5 168 356 168H347C343 168 340 165 340 161V49Z" fill="white"/>
+                    <path d="M374 65.5C374 62.5 376 60 379 60H385C390.5 60 395 64.5 395 70V140C395 145.5 390.5 150 385 150H379C376 150 374 147.5 374 144.5V65.5Z" fill="white"/>
+                    <path d="M400 82.5C400 80 401.5 78 404 78H408C412.5 78 416 81.5 416 86V124C416 128.5 412.5 132 408 132H404C401.5 132 400 130 400 127.5V82.5Z" fill="white"/>
+
+                    <!-- Texto TRAINER -->
+                    <text x="230" y="218" text-anchor="middle" fill="white" font-family="'Oswald', sans-serif" font-weight="700" font-size="50" letter-spacing="11">TRAINER</text>
+
+                    <!-- Texto MÉTODO DERRETE + Gotas na letra D -->
+                    <text x="230" y="253" text-anchor="middle" fill="white" font-family="'Oswald', sans-serif" font-weight="700" font-size="28" letter-spacing="4">MÉTODO DERRETE</text>
+                    <path d="M236 252C236 252 236 264 238 264C240 264 240 254 242 254C244 254 244 267 246 267C248 267 248 256 250 256C252 256 252 262 254 262C255.5 262 255.5 252 255.5 252H236Z" fill="white"/>
+                </svg>
+            </div>
+
+            <!-- Inferior Esquerdo: Botão Retangular Verde #24C844 + Quadrado Branco com Seta '>' (Exato ao mockup) -->
+            <div class="relative z-20 flex items-center justify-center lg:justify-start pb-2 lg:pl-4">
+                <a href="#horarios"
+                   class="group inline-flex items-stretch shadow-2xl transition-transform hover:-translate-y-0.5">
+                    <span class="bg-mv-green group-hover:bg-mv-greenHover text-mv-black font-display font-bold uppercase tracking-wider text-sm sm:text-base px-8 py-3.5 flex items-center justify-center transition">
+                        SAIBA MAIS
+                    </span>
+                    <span class="bg-white text-mv-black px-4 py-3.5 flex items-center justify-center font-bold group-hover:bg-gray-100 transition">
+                        <i class="fa-solid fa-chevron-right text-sm"></i>
+                    </span>
+                </a>
+            </div>
+
+            <!-- Círculo fino dourado/verde cruzando a divisória inferior entre preto e verde (detalhe idêntico ao mockup) -->
+            <div class="hidden lg:block w-52 h-52 rounded-full border border-amber-500/70 absolute -bottom-10 -right-24 pointer-events-none z-20"></div>
+        </div>
+
+        <!-- LADO DIREITO (50%): BARRA BRANCA SUPERIOR + FUNDO VERDE VIBRANTE #24C844 + FOTO DO VINICIUS COM ZOOM E SOMBRA SUAVE -->
+        <div class="w-full lg:w-1/2 flex flex-col relative min-h-[460px] sm:min-h-[600px] md:min-h-[640px] lg:min-h-screen">
+
+            <!-- Barra Superior Branca #FFFFFF com Links de Navegação (Fiel ao topo direito do mockup) -->
+            <nav aria-label="Navegação Principal" class="hidden lg:flex items-center justify-between bg-white text-mv-black px-10 xl:px-14 h-24 shrink-0 z-30">
+                <a href="#inicio" class="text-xs font-bold uppercase tracking-widest text-mv-black hover:text-mv-greenDark transition">INÍCIO</a>
+                <a href="#sobre" class="text-xs font-bold uppercase tracking-widest text-mv-black hover:text-mv-greenDark transition">SOBRE</a>
+                <a href="#modalidades" class="text-xs font-bold uppercase tracking-widest text-mv-black hover:text-mv-greenDark transition">MODALIDADES</a>
+                <a href="#horarios" class="text-xs font-bold uppercase tracking-widest text-mv-black hover:text-mv-greenDark transition">HORÁRIOS</a>
+                <a href="#localizacao" class="text-xs font-bold uppercase tracking-widest text-mv-black hover:text-mv-greenDark transition">CONTATO</a>
+                <a href="#horarios" aria-label="Buscar Horários" class="text-mv-black hover:text-mv-greenDark transition text-sm">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </a>
+            </nav>
+
+            <!-- Área Principal Verde Vibrante #24C844 com Círculos Concêntricos e Foto do Vinicius -->
+            <div class="flex-1 green-rings-bg relative flex flex-col justify-end items-center overflow-hidden pt-6 lg:pt-2">
+
+                <!-- Detalhe gráfico lateral direito: linha preta horizontal + 4 pontos verticais (idêntico ao mockup) -->
+                <div class="hidden sm:flex flex-col items-center gap-3.5 absolute right-7 top-[46%] -translate-y-1/2 z-30">
+                    <div class="w-12 h-[2px] bg-mv-black translate-x-5"></div>
+                    <span class="w-2.5 h-2.5 rounded-full bg-mv-black"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-mv-black"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-mv-black"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-mv-black"></span>
+                </div>
+
+                <!-- Círculo verde-escuro fino passando sobre o ombro/braço (idêntico ao mockup) -->
+                <div class="w-48 h-48 sm:w-72 sm:h-72 rounded-full border-2 border-mv-greenDark/80 absolute top-[32%] right-[12%] pointer-events-none z-20"></div>
+
+                <!--
+                    FOTO PRINCIPAL DO VINICIUS NA CAPA (Enquadramento mais próximo do peito para cima + sombra suave de profundidade)
+                    NOTA PARA HOSPEDAGEM: Salve a foto recortada do Vinicius na mesma pasta como "vinicius-capa.png"
+                    ou mantenha o arquivo "WhatsApp Image 2026-12-02 at 00.11.59_2.jpeg".
+                -->
+                <div class="relative z-10 w-full h-full flex justify-center items-end mt-auto px-2 overflow-hidden">
+                    <img src="vinicius-capa.png"
+                         onerror="this.onerror=null; this.src='WhatsApp Image 2026-12-02 at 00.11.59_2.jpeg';"
+                         alt="Vinicius - Fundador e Personal Trainer da MV Trainer Método Derrete"
+                         class="w-auto max-w-[96%] sm:max-w-[490px] lg:max-w-[540px] h-[440px] sm:h-[580px] md:h-[620px] lg:h-[min(680px,calc(100vh_-_8rem))] lg:min-h-[480px] object-cover object-[center_14%] scale-105 origin-bottom vini-hero-shadow select-none">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== FAIXA DE BENEFÍCIOS & TOTALPASS ==================== -->
+    <section class="bg-mv-dark border-y border-white/10 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 items-stretch">
+
+                <!-- Item 1: TotalPass -->
+                <div class="flex items-center gap-4 bg-mv-card p-5 rounded-2xl border border-mv-green/30">
+                    <div class="w-12 h-12 rounded-xl bg-mv-green text-mv-black flex items-center justify-center text-xl font-bold shrink-0">
+                        <i class="fa-solid fa-id-card-clip"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-mv-green">Benefício Corporativo</span>
+                        <h2 class="font-display font-bold text-lg text-white">Aceitamos TotalPass</h2>
+                        <p class="text-xs text-gray-400">Disponível a partir do plano <strong class="text-white">TP 1+</strong></p>
+                    </div>
+                </div>
+
+                <!-- Item 2: Método Derrete -->
+                <div class="flex items-center gap-4 bg-mv-card p-5 rounded-2xl border border-white/10">
+                    <div class="w-12 h-12 rounded-xl bg-white/10 text-mv-green flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Alta Queima Calórica</span>
+                        <h2 class="font-display font-bold text-lg text-white">Método Derrete Exclusivo</h2>
+                        <p class="text-xs text-gray-400">Treinos dinâmicos focados em emagrecimento e resistência</p>
+                    </div>
+                </div>
+
+                <!-- Item 3: Acompanhamento Profissional -->
+                <div class="flex items-center gap-4 bg-mv-card p-5 rounded-2xl border border-white/10 md:col-span-2 lg:col-span-1">
+                    <div class="w-12 h-12 rounded-xl bg-white/10 text-mv-green flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Supervisão Qualificada</span>
+                        <h2 class="font-display font-bold text-lg text-white">Acompanhamento Profissional</h2>
+                        <p class="text-xs text-gray-400">Orientação técnica de perto com profissional formado</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MODALIDADES ==================== -->
+    <section id="modalidades" class="py-20 sm:py-24 bg-mv-black relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Cabeçalho da Seção -->
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-mv-green font-bold text-xs uppercase tracking-[0.2em] block mb-2">Treine do seu jeito</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white mb-4">
+                    Nossas <span class="text-mv-green">Modalidades</span>
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base">
+                    Estrutura completa no bairro São João em Betim para você perder peso, ganhar massa muscular ou elevar sua performance no futebol.
+                </p>
+            </div>
+
+            <!-- Grid de Cards das 4 Modalidades -->
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 sm:gap-6">
+
+                <!-- Card 1: Treinamento Funcional -->
+                <div class="group bg-mv-card rounded-2xl p-7 border border-white/10 hover:border-mv-green transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-mv-green text-mv-black text-[10px] font-bold uppercase px-3 py-1 rounded-bl-xl">
+                        Carro-Chefe
+                    </div>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-mv-green/15 text-mv-green flex items-center justify-center text-2xl mb-6 group-hover:bg-mv-green group-hover:text-mv-black transition">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl uppercase text-white mb-3">
+                            Treinamento Funcional
+                        </h3>
+                        <p class="text-xs font-semibold text-mv-green uppercase tracking-wider mb-3">Método Derrete</p>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Circuitos dinâmicos e intensos projetados para acelerar o metabolismo, derreter gordura corporal e melhorar seu condicionamento físico geral.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gray-300">
+                        <span><i class="fa-regular fa-calendar text-mv-green mr-1.5"></i>Seg a Sex</span>
+                        <a href="#horarios" onclick="filtrarHorario('funcional')" class="text-mv-green font-bold hover:underline">Ver horários →</a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Musculação -->
+                <div class="group bg-mv-card rounded-2xl p-7 border border-white/10 hover:border-mv-green transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-mv-green/15 text-mv-green flex items-center justify-center text-2xl mb-6 group-hover:bg-mv-green group-hover:text-mv-black transition">
+                            <i class="fa-solid fa-dumbbell"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl uppercase text-white mb-3">
+                            Musculação
+                        </h3>
+                        <p class="text-xs font-semibold text-mv-green uppercase tracking-wider mb-3">Força & Hipertrofia</p>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Equipamentos completos e treinos personalizados para ganho de massa magra, definição muscular, fortalecimento articular e saúde.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gray-300">
+                        <span><i class="fa-regular fa-clock text-mv-green mr-1.5"></i>Manhã e Tarde/Noite</span>
+                        <a href="#horarios" onclick="filtrarHorario('musculacao')" class="text-mv-green font-bold hover:underline">Ver horários →</a>
+                    </div>
+                </div>
+
+                <!-- Card 3: Funcional Soccer -->
+                <div class="group bg-mv-card rounded-2xl p-7 border border-white/10 hover:border-mv-green transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-mv-green/15 text-mv-green flex items-center justify-center text-2xl mb-6 group-hover:bg-mv-green group-hover:text-mv-black transition">
+                            <i class="fa-solid fa-futbol"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl uppercase text-white mb-3">
+                            Funcional Soccer
+                        </h3>
+                        <p class="text-xs font-semibold text-mv-green uppercase tracking-wider mb-3">Performance no Campo</p>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Preparação física específica para praticantes de futebol: explosão muscular, mudança de direção, agilidade, fôlego e prevenção de lesões.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gray-300">
+                        <span><i class="fa-regular fa-calendar text-mv-green mr-1.5"></i>Seg a Sex</span>
+                        <a href="#horarios" onclick="filtrarHorario('soccer')" class="text-mv-green font-bold hover:underline">Ver horários →</a>
+                    </div>
+                </div>
+
+                <!-- Card 4: HIIT Sábados -->
+                <div class="group bg-mv-card rounded-2xl p-7 border border-white/10 hover:border-mv-green transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-mv-green/15 text-mv-green flex items-center justify-center text-2xl mb-6 group-hover:bg-mv-green group-hover:text-mv-black transition">
+                            <i class="fa-solid fa-stopwatch-20"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl uppercase text-white mb-3">
+                            HIIT de Sábado
+                        </h3>
+                        <p class="text-xs font-semibold text-mv-green uppercase tracking-wider mb-3">Sessões de 30 Minutos</p>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Treino intervalado de alta intensidade para começar o fim de semana com energia máxima e queima calórica prolongada.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gray-300">
+                        <span><i class="fa-regular fa-calendar-check text-mv-green mr-1.5"></i>Sábados (07h às 08h)</span>
+                        <a href="#horarios" onclick="filtrarHorario('hiit')" class="text-mv-green font-bold hover:underline">Ver horários →</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GRADE DE HORÁRIOS COMPLETA E INTERATIVA ==================== -->
+    <section id="horarios" class="py-20 sm:py-24 bg-mv-dark border-y border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Cabeçalho -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-mv-green font-bold text-xs uppercase tracking-[0.2em] block mb-2">Organize sua rotina</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white mb-4">
+                    Grade de <span class="text-mv-green">Horários</span>
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base">
+                    Escolha a modalidade abaixo para visualizar as turmas disponíveis durante a semana e aos sábados.
+                </p>
+            </div>
+
+            <!-- Filtros Interativos por Modalidade -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-10 sm:mb-12" role="tablist">
+                <button onclick="filtrarHorario('todos')" data-filter="todos" class="filter-btn active bg-mv-green text-mv-black font-bold text-xs sm:text-sm uppercase tracking-wider px-5 py-3 rounded-xl transition cursor-pointer">
+                    Todos os Horários
+                </button>
+                <button onclick="filtrarHorario('funcional')" data-filter="funcional" class="filter-btn bg-mv-card text-gray-300 hover:text-white border border-white/10 font-bold text-xs sm:text-sm uppercase tracking-wider px-5 py-3 rounded-xl transition cursor-pointer">
+                    Funcional
+                </button>
+                <button onclick="filtrarHorario('musculacao')" data-filter="musculacao" class="filter-btn bg-mv-card text-gray-300 hover:text-white border border-white/10 font-bold text-xs sm:text-sm uppercase tracking-wider px-5 py-3 rounded-xl transition cursor-pointer">
+                    Musculação
+                </button>
+                <button onclick="filtrarHorario('soccer')" data-filter="soccer" class="filter-btn bg-mv-card text-gray-300 hover:text-white border border-white/10 font-bold text-xs sm:text-sm uppercase tracking-wider px-5 py-3 rounded-xl transition cursor-pointer">
+                    Funcional Soccer
+                </button>
+                <button onclick="filtrarHorario('hiit')" data-filter="hiit" class="filter-btn bg-mv-card text-gray-300 hover:text-white border border-white/10 font-bold text-xs sm:text-sm uppercase tracking-wider px-5 py-3 rounded-xl transition cursor-pointer">
+                    HIIT (Sábado)
+                </button>
+            </div>
+
+            <!-- Cards dos Horários das Modalidades -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+
+                <!-- Bloco 1: FUNCIONAL -->
+                <div class="schedule-card bg-mv-black rounded-2xl p-5 sm:p-8 border border-white/10 shadow-xl" data-category="funcional">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-mv-green text-mv-black flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-fire"></i>
+                            </span>
+                            <div>
+                                <h3 class="font-display font-bold text-2xl uppercase text-white">Funcional</h3>
+                                <p class="text-xs text-mv-green font-semibold">Método Derrete • Segunda a Sexta</p>
+                            </div>
+                        </div>
+                        <span class="text-xs bg-white/10 text-gray-300 px-3 py-1 rounded-full font-medium">Turmas Diárias</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Manhã -->
+                        <div class="bg-mv-card p-4 rounded-xl border border-white/5">
+                            <span class="text-xs font-bold uppercase tracking-wider text-gray-400 block mb-2">
+                                <i class="fa-regular fa-sun text-mv-green mr-1.5"></i> Período da Manhã (Seg a Sex)
+                            </span>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-mv-green/15 text-mv-green border border-mv-green/30 font-display font-bold text-base px-4 py-1.5 rounded-lg">06:00</span>
+                                <span class="bg-mv-green/15 text-mv-green border border-mv-green/30 font-display font-bold text-base px-4 py-1.5 rounded-lg">07:00</span>
+                                <span class="bg-mv-green/15 text-mv-green border border-mv-green/30 font-display font-bold text-base px-4 py-1.5 rounded-lg">08:00</span>
+                            </div>
+                        </div>
+
+                        <!-- Tarde -->
+                        <div class="bg-mv-card p-4 rounded-xl border border-white/5">
+                            <span class="text-xs font-bold uppercase tracking-wider text-gray-400 block mb-2">
+                                <i class="fa-solid fa-cloud-sun text-mv-green mr-1.5"></i> Período da Tarde (Seg a Sex)
+                            </span>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-mv-green/15 text-mv-green border border-mv-green/30 font-display font-bold text-base px-4 py-1.5 rounded-lg">16:00</span>
+                                <span class="bg-mv-green/15 text-mv-green border border-mv-green/30 font-display font-bold text-base px-4 py-1.5 rounded-lg">17:00</span>
+                            </div>
+                        </div>
+
+                        <!-- Noite -->
+                        <div class="bg-mv-card p-4 rounded-xl border border-white/5">
+                            <span class="text-xs font-bold uppercase tracking-wider text-gray-400 block mb-3">
+                                <i class="fa-regular fa-moon text-mv-green mr-1.5"></i> Período da Noite
+                            </span>
+                            <div class="space-y-2.5 text-sm">
+                                <div class="flex items-center justify-between gap-3 bg-mv-black/60 px-3.5 py-2.5 rounded-lg border border-white/5">
+                                    <span class="text-gray-300 font-medium">Terça e Quinta</span>
+                                    <span class="font-display font-bold text-mv-green text-base">18:00</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-3 bg-mv-black/60 px-3.5 py-2.5 rounded-lg border border-white/5">
+                                    <span class="text-gray-300 font-medium">Segunda, Quarta e Sexta</span>
+                                    <span class="font-display font-bold text-mv-green text-base">19:00</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-3 bg-mv-black/60 px-3.5 py-2.5 rounded-lg border border-mv-green/30">
+                                    <span class="text-white font-semibold">Todos os dias (Seg a Sex)</span>
+                                    <span class="font-display font-bold text-mv-green text-base">20:00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bloco 2: MUSCULAÇÃO -->
+                <div class="schedule-card bg-mv-black rounded-2xl p-5 sm:p-8 border border-white/10 shadow-xl flex flex-col justify-between" data-category="musculacao">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-mv-green text-mv-black flex items-center justify-center font-bold">
+                                    <i class="fa-solid fa-dumbbell"></i>
+                                </span>
+                                <div>
+                                    <h3 class="font-display font-bold text-2xl uppercase text-white">Musculação</h3>
+                                    <p class="text-xs text-mv-green font-semibold">Acesso Livre nos Turnos</p>
+                                </div>
+                            </div>
+                            <span class="text-xs bg-white/10 text-gray-300 px-3 py-1 rounded-full font-medium">Seg a Sex</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="bg-mv-card p-5 rounded-xl border border-white/5 flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-gray-400 block mb-1">Turno da Manhã</span>
+                                    <p class="text-sm text-gray-300">Segunda a Sexta-feira</p>
+                                </div>
+                                <div class="bg-mv-green/15 text-mv-green border border-mv-green/30 font-display font-bold text-base sm:text-xl px-3 sm:px-4 py-2 rounded-xl whitespace-nowrap">
+                                    06:00 às 11:00
+                                </div>
+                            </div>
+
+                            <div class="bg-mv-card p-5 rounded-xl border border-white/5 flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-gray-400 block mb-1">Turno Tarde / Noite</span>
+                                    <p class="text-sm text-gray-300">Segunda a Sexta-feira</p>
+                                </div>
+                                <div class="bg-mv-green/15 text-mv-green border border-mv-green/30 font-display font-bold text-base sm:text-xl px-3 sm:px-4 py-2 rounded-xl whitespace-nowrap">
+                                    15:00 às 21:00
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 bg-mv-card/60 p-4 rounded-xl border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                        <p class="text-xs text-gray-400">Treino acompanhado pelo Prof. Vinicius para evoluir com segurança.</p>
+                        <a href="https://wa.me/5531997928624?text=Ol%C3%A1%20Vini!%20Tenho%20interesse%20na%20Muscula%C3%A7%C3%A3o%20da%20MV%20Trainer!" target="_blank" rel="noopener noreferrer"
+                           class="shrink-0 w-full sm:w-auto text-center bg-mv-green hover:bg-mv-greenHover text-mv-black font-bold text-xs uppercase px-4 py-2.5 rounded-lg transition">
+                            Agendar
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bloco 3: FUNCIONAL SOCCER -->
+                <div class="schedule-card bg-mv-black rounded-2xl p-5 sm:p-8 border border-white/10 shadow-xl" data-category="soccer">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-mv-green text-mv-black flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-futbol"></i>
+                            </span>
+                            <div>
+                                <h3 class="font-display font-bold text-2xl uppercase text-white">Funcional Soccer</h3>
+                                <p class="text-xs text-mv-green font-semibold">Condicionamento Específico</p>
+                            </div>
+                        </div>
+                        <span class="text-xs bg-white/10 text-gray-300 px-3 py-1 rounded-full font-medium">Seg a Sex</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="bg-mv-card p-4 rounded-xl border border-white/5 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-gray-400 block">Manhã (Seg a Sex)</span>
+                                <span class="text-sm text-white font-medium">Turma Matinal</span>
+                            </div>
+                            <span class="bg-mv-green/15 text-mv-green border border-mv-green/30 font-display font-bold text-base sm:text-lg px-4 py-1.5 rounded-lg whitespace-nowrap">09:00</span>
+                        </div>
+
+                        <div class="bg-mv-card p-4 rounded-xl border border-white/5 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-gray-400 block">Noite</span>
+                                <span class="text-sm text-white font-medium">Segunda, Quarta e Sexta</span>
+                            </div>
+                            <span class="bg-mv-green/15 text-mv-green border border-mv-green/30 font-display font-bold text-base sm:text-lg px-4 py-1.5 rounded-lg whitespace-nowrap">18:00</span>
+                        </div>
+
+                        <div class="bg-mv-card p-4 rounded-xl border border-white/5 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-gray-400 block">Noite</span>
+                                <span class="text-sm text-white font-medium">Terça e Quinta</span>
+                            </div>
+                            <span class="bg-mv-green/15 text-mv-green border border-mv-green/30 font-display font-bold text-base sm:text-lg px-4 py-1.5 rounded-lg whitespace-nowrap">19:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bloco 4: HIIT (SÁBADO) -->
+                <div class="schedule-card bg-mv-black rounded-2xl p-5 sm:p-8 border border-white/10 shadow-xl flex flex-col justify-between" data-category="hiit">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-mv-green text-mv-black flex items-center justify-center font-bold">
+                                    <i class="fa-solid fa-stopwatch-20"></i>
+                                </span>
+                                <div>
+                                    <h3 class="font-display font-bold text-2xl uppercase text-white">HIIT Especial</h3>
+                                    <p class="text-xs text-mv-green font-semibold">Treino Rápido de 30 Minutos</p>
+                                </div>
+                            </div>
+                            <span class="text-xs bg-mv-green/20 text-mv-green px-3 py-1 rounded-full font-bold">Sábados</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="bg-mv-card p-5 rounded-xl border border-white/5 flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-mv-green block mb-1">1ª Turma de Sábado</span>
+                                    <p class="text-sm text-gray-300">Alta intensidade • 30 min</p>
+                                </div>
+                                <span class="bg-mv-green/15 text-mv-green border border-mv-green/30 font-display font-bold text-base sm:text-lg px-3 sm:px-4 py-2 rounded-xl whitespace-nowrap">
+                                    07:00 às 07:30
+                                </span>
+                            </div>
+
+                            <div class="bg-mv-card p-5 rounded-xl border border-white/5 flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-mv-green block mb-1">2ª Turma de Sábado</span>
+                                    <p class="text-sm text-gray-300">Alta intensidade • 30 min</p>
+                                </div>
+                                <span class="bg-mv-green/15 text-mv-green border border-mv-green/30 font-display font-bold text-base sm:text-lg px-3 sm:px-4 py-2 rounded-xl whitespace-nowrap">
+                                    07:30 às 08:00
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 bg-mv-card/60 p-4 rounded-xl border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                        <p class="text-xs text-gray-400">Garanta sua vaga nas turmas de sábado pelo WhatsApp.</p>
+                        <a href="https://wa.me/5531997928624?text=Ol%C3%A1%20Vini!%20Quero%20participar%20do%20HIIT%20de%20s%C3%A1bado%20na%20MV%20Trainer!" target="_blank" rel="noopener noreferrer"
+                           class="shrink-0 w-full sm:w-auto text-center bg-mv-green hover:bg-mv-greenHover text-mv-black font-bold text-xs uppercase px-4 py-2.5 rounded-lg transition">
+                            Reservar Vaga
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Quadro Resumo: Horário Geral de Funcionamento da Academia -->
+            <div class="bg-mv-black rounded-2xl p-6 sm:p-8 border border-white/10">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div>
+                        <h3 class="font-display font-bold text-xl uppercase text-white flex items-center gap-2">
+                            <i class="fa-regular fa-building text-mv-green"></i>
+                            Horário Geral de Funcionamento
+                        </h3>
+                        <p class="text-xs text-gray-400 mt-1">R. Cachopa, 1099 – São João, Betim - MG</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 flex-1 lg:max-w-3xl">
+                        <div class="bg-mv-card px-4 py-3 rounded-xl border border-white/5">
+                            <span class="text-xs text-gray-400 block">Segunda a Sexta</span>
+                            <span class="font-display font-bold text-white text-base whitespace-nowrap">06:00–11:00 | 15:00–21:00</span>
+                        </div>
+                        <div class="bg-mv-card px-4 py-3 rounded-xl border border-white/5">
+                            <span class="text-xs text-gray-400 block">Sábado</span>
+                            <span class="font-display font-bold text-mv-green text-base">07:30–09:30 <span class="text-[11px] text-gray-400 font-sans font-normal">(HIIT às 07:00)</span></span>
+                        </div>
+                        <div class="bg-mv-card px-4 py-3 rounded-xl border border-white/5">
+                            <span class="text-xs text-gray-400 block">Domingo</span>
+                            <span class="font-display font-bold text-red-400 text-base">Fechado</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== SOBRE O VINICIUS (QUEM ESTÁ POR TRÁS DO MÉTODO) ==================== -->
+    <section id="sobre" class="py-20 sm:py-24 bg-mv-black relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
+
+                <!-- Coluna Visual com Moldura Verde e Preta para Foto do Vinicius -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- Fundo decorativo verde atrás da foto -->
+                        <div class="absolute -inset-3 bg-mv-green rounded-3xl rotate-2 opacity-90"></div>
+                        <div class="relative bg-mv-dark rounded-3xl overflow-hidden border-2 border-mv-black shadow-2xl">
+                            <img src="WhatsApp Image 2026-12-02 at 00.11.59_2.jpeg"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x700/161616/24C844?text=Vinicius+%7C+Educa%C3%A7%C3%A3o+F%C3%ADsica';"
+                                 alt="Vinicius - Fundador e Personal Trainer da MV Trainer"
+                                 class="w-full h-[380px] sm:h-[460px] object-cover object-top">
+
+                            <!-- Selo na parte inferior da foto -->
+                            <div class="bg-mv-black/95 backdrop-blur-md p-5 border-t border-white/10">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="text-xs font-bold uppercase tracking-wider text-mv-green">Fundador & Treinador</span>
+                                        <h4 class="font-display font-bold text-xl text-white uppercase">Vinicius (Vini)</h4>
+                                    </div>
+                                    <span class="bg-mv-green text-mv-black text-xs font-bold px-3 py-1.5 rounded-lg">
+                                        Educação Física
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna de Texto Sobre o Vini -->
+                <div class="lg:col-span-7">
+                    <span class="text-mv-green font-bold text-xs uppercase tracking-[0.2em] block mb-3">Quem está por trás do método</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white mb-6 leading-tight">
+                        Treinamento sério com quem entende de <span class="text-mv-green">resultado</span>
+                    </h2>
+
+                    <div class="space-y-4 text-gray-300 text-base leading-relaxed mb-8">
+                        <p>
+                            A <strong class="text-white">MV Trainer</strong> nasceu no bairro São João, em Betim (MG), com o propósito de oferecer um ambiente acolhedor, motivador e focado em transformação real — longe daquela academia impessoal onde você treina sem orientação.
+                        </p>
+                        <p>
+                            À frente da academia está o <strong class="text-white">Vinicius (Vini)</strong>, profissional <strong class="text-mv-green">formado em Educação Física</strong> e idealizador do <strong class="text-white">Método Derrete</strong>. Com conhecimento técnico aliado à prática intensa, ele acompanha de perto cada aluno, ajustando exercícios, cargas e ritmo para garantir evolução constante com segurança.
+                        </p>
+                    </div>
+
+                    <!-- Pilares do Vini -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                        <div class="bg-mv-card p-4 rounded-xl border border-white/10 flex items-start gap-3">
+                            <i class="fa-solid fa-certificate text-mv-green text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Formado em Educação Física</h4>
+                                <p class="text-xs text-gray-400 mt-1">Base científica para prescrição segura de treinos de força e emagrecimento.</p>
+                            </div>
+                        </div>
+                        <div class="bg-mv-card p-4 rounded-xl border border-white/10 flex items-start gap-3">
+                            <i class="fa-solid fa-users text-mv-green text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Atendimento Próximo</h4>
+                                <p class="text-xs text-gray-400 mt-1">Correção de postura, incentivo diário e foco total nos seus objetivos.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/5531997928624?text=Ol%C3%A1%20Vini!%20Gostaria%20de%20conversar%20sobre%20os%20treinos%20na%20MV%20Trainer!" target="_blank" rel="noopener noreferrer"
+                       class="w-full sm:w-auto justify-center inline-flex items-center gap-3 bg-mv-green hover:bg-mv-greenHover text-mv-black font-display font-bold uppercase tracking-wider px-6 sm:px-8 py-4 rounded-xl shadow-lg shadow-mv-green/20 transition">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        FALAR DIRETO COM O VINI
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LOCALIZAÇÃO & CONTATO ==================== -->
+    <section id="localizacao" class="py-20 sm:py-24 bg-mv-dark border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-mv-green font-bold text-xs uppercase tracking-[0.2em] block mb-2">Venha nos visitar</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white mb-4">
+                    Onde <span class="text-mv-green">Estamos</span>
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base">
+                    Fácil acesso no bairro São João em Betim. Venha fazer uma aula experimental ou faça check-in pelo seu TotalPass!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+                <!-- Card de Informações de Contato -->
+                <div class="lg:col-span-5 bg-mv-black rounded-2xl p-7 sm:p-8 border border-white/10 flex flex-col justify-between space-y-6">
+                    <div class="space-y-6">
+                        <!-- Endereço -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-mv-green/15 text-mv-green flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg uppercase text-white">Endereço</h3>
+                                <p class="text-gray-300 text-sm mt-1 leading-relaxed">
+                                    R. Cachopa, 1099 – São João<br>
+                                    Betim - MG, CEP 32655-626
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp / Telefone -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-mv-green/15 text-mv-green flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg uppercase text-white">WhatsApp & Telefone</h3>
+                                <a href="https://wa.me/5531997928624" target="_blank" rel="noopener noreferrer" class="text-mv-green hover:underline font-bold text-base mt-1 block">
+                                    (31) 99792-8624
+                                </a>
+                                <p class="text-xs text-gray-400 mt-0.5">Clique para agendar sua aula experimental</p>
+                            </div>
+                        </div>
+
+                        <!-- Instagram -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-mv-green/15 text-mv-green flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-brands fa-instagram"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg uppercase text-white">Instagram</h3>
+                                <a href="https://instagram.com/mvtrainer01" target="_blank" rel="noopener noreferrer" class="text-gray-200 hover:text-mv-green font-semibold text-sm mt-1 block transition">
+                                    @mvtrainer01
+                                </a>
+                                <p class="text-xs text-gray-400 mt-0.5">Acompanhe treinos diários e resultados dos alunos</p>
+                            </div>
+                        </div>
+
+                        <!-- TotalPass -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-mv-green/15 text-mv-green flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg uppercase text-white">Convênio TotalPass</h3>
+                                <p class="text-gray-300 text-sm mt-1">
+                                    Aceitamos <strong class="text-mv-green">TotalPass</strong> a partir do plano <strong class="text-white">TP 1+</strong>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/5531997928624?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20na%20MV%20Trainer%20em%20Betim!" target="_blank" rel="noopener noreferrer"
+                       class="w-full flex items-center justify-center gap-2 bg-mv-green hover:bg-mv-greenHover text-mv-black font-display font-bold uppercase tracking-wider py-4 rounded-xl transition">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        AGENDAR AULA EXPERIMENTAL
+                    </a>
+                </div>
+
+                <!-- Mapa Incorporado do Google Maps -->
+                <div class="lg:col-span-7 bg-mv-black rounded-2xl overflow-hidden border border-white/10 min-h-[380px] relative">
+                    <iframe
+                        title="Localização MV Trainer - R. Cachopa, 1099, São João, Betim - MG"
+                        src="https://maps.google.com/maps?q=R.%20Cachopa,%201099%20-%20S%C3%A3o%20Jo%C3%A3o,%20Betim%20-%20MG,%2032655-626&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                        class="w-full h-full min-h-[380px] border-0 grayscale contrast-125 opacity-90 hover:grayscale-0 hover:opacity-100 transition duration-500"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RODAPÉ ==================== -->
+    <footer class="bg-mv-black border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+
+                <!-- Marca com Mini Logo SVG -->
+                <div class="flex items-center gap-3.5">
+                    <svg class="w-14 h-auto text-mv-green" viewBox="0 0 165 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="6" y="34" width="7" height="32" rx="3.5" fill="currentColor"/>
+                        <rect x="16" y="25" width="9" height="50" rx="4.5" fill="currentColor"/>
+                        <rect x="28" y="16" width="11" height="68" rx="5" fill="currentColor"/>
+                        <rect x="39" y="45" width="10" height="10" fill="currentColor"/>
+                        <path d="M76 14C58 17 47 32 47 50C47 68 58 83 76 86" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+                        <path d="M90 14C108 17 119 32 119 50C119 68 108 83 90 86" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+                        <path d="M61 68V30L83 54L105 30V49L85 70" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="117" y="45" width="10" height="10" fill="currentColor"/>
+                        <rect x="127" y="16" width="11" height="68" rx="5" fill="currentColor"/>
+                        <rect x="141" y="25" width="9" height="50" rx="4.5" fill="currentColor"/>
+                        <rect x="153" y="34" width="7" height="32" rx="3.5" fill="currentColor"/>
+                    </svg>
+                    <div>
+                        <span class="font-display font-bold text-white uppercase tracking-wider block">MV Trainer • Método Derrete</span>
+                        <span class="text-xs text-gray-400">R. Cachopa, 1099 – São João, Betim - MG</span>
+                    </div>
+                </div>
+
+                <!-- Redes Sociais -->
+                <div class="flex items-center gap-4">
+                    <a href="https://instagram.com/mvtrainer01" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                       class="w-10 h-10 rounded-full bg-mv-card hover:bg-mv-green text-white hover:text-mv-black flex items-center justify-center transition">
+                        <i class="fa-brands fa-instagram text-lg"></i>
+                    </a>
+                    <a href="https://wa.me/5531997928624" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                       class="w-10 h-10 rounded-full bg-mv-card hover:bg-mv-green text-white hover:text-mv-black flex items-center justify-center transition">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                    </a>
+                </div>
+
+                <!-- Direitos -->
+                <p class="text-xs text-gray-500 text-center md:text-right">
+                    © <span id="current-year">2026</span> MV Trainer. Todos os direitos reservados.<br>
+                    Prof. Vinicius • Educação Física.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOTÃO FLUTUANTE WHATSAPP ==================== -->
+    <a href="https://wa.me/5531997928624?text=Ol%C3%A1%20Vini!%20Vim%20pelo%20site%20da%20MV%20Trainer%20e%20quero%20agendar%20um%20treino!"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Falar pelo WhatsApp"
+       class="fixed bottom-6 right-6 z-50 bg-mv-green hover:bg-mv-greenHover text-mv-black w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center shadow-2xl whatsapp-pulse transition-transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp text-3xl sm:text-4xl"></i>
+    </a>
+
+    <!-- ==================== JAVASCRIPT INTERATIVO ==================== -->
+    <script>
+        // Atualiza o ano automaticamente no rodapé
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Controle do Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Filtro Interativo da Grade de Horários
+        function filtrarHorario(categoria) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            const cards = document.querySelectorAll('.schedule-card');
+
+            // Atualiza estado visual dos botões
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-filter') === categoria) {
+                    btn.classList.remove('bg-mv-card', 'text-gray-300', 'border', 'border-white/10');
+                    btn.classList.add('bg-mv-green', 'text-mv-black');
+                } else {
+                    btn.classList.remove('bg-mv-green', 'text-mv-black');
+                    btn.classList.add('bg-mv-card', 'text-gray-300', 'border', 'border-white/10');
+                }
+            });
+
+            // Mostra ou oculta os cards correspondentes
+            cards.forEach(card => {
+                if (categoria === 'todos' || card.getAttribute('data-category') === categoria) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,21 +1,27 @@
-# React + TypeScript + Vite
+# MV Trainer — Método Derrete
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site da academia MV Trainer (Betim - MG), feito em **React + Vite + Tailwind CSS**.
 
-While this project uses React, Vite supports many popular JS frameworks. [See all the supported frameworks](https://vitejs.dev/guide/#scaffolding-your-first-vite-project).
+## Rodar
 
-## Deploy Your Own
-
-Deploy your own Vite project with Vercel.
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vercel/examples/tree/main/framework-boilerplates/vite-react&template=vite-react)
-
-_Live Example: https://vite-react-example.vercel.app_
-
-### Deploying From Your Terminal
-
-You can deploy your new Vite project with a single command from your terminal using [Vercel CLI](https://vercel.com/download):
-
-```shell
-$ vercel
+```bash
+npm install     # só na primeira vez
+npm run dev     # abre http://localhost:5391
+npm run build   # gera a versão final em /dist (para publicar)
 ```
+
+## Imagens
+
+Coloque em `public/images/`:
+
+| Arquivo | Onde aparece |
+| --- | --- |
+| `vinicius-capa.png` | Foto do topo (ideal: recortada, fundo transparente) |
+| `vinicius-sobre.jpeg` | Seção "Sobre o Vini" (também é usada no topo se a capa faltar) |
+
+## Onde editar
+
+- `src/data/contato.js` — WhatsApp, Instagram, endereço, mensagens prontas, caminhos das imagens
+- `src/data/horarios.js` — grade de horários e funcionamento
+- `src/components/` — uma seção por arquivo (Hero, Beneficios, Modalidades, Horarios, Sobre, Localizacao, Footer)
+- `referencia/site-estatico.html` — versão HTML original, só para comparação
