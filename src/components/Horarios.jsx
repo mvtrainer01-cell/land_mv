@@ -4,14 +4,16 @@ import { FILTROS, FUNCIONAL, FUNCIONAMENTO, HIIT, MUSCULACAO, SOCCER } from '../
 
 const BADGE = 'bg-mv-green/15 text-mv-green border border-mv-green/30 font-display font-bold whitespace-nowrap'
 
-function CardHorario({ categoria, visivel, className = '', children }) {
+function CardHorario({ visivel, className = '', children }) {
   if (!visivel) return null
-  return (
-    <div className={`bg-mv-black rounded-2xl p-5 sm:p-8 border border-white/10 shadow-xl ${className}`} data-category={categoria}>
-      {children}
-    </div>
-  )
+  return <div className={`bg-mv-black rounded-2xl p-5 sm:p-8 border border-white/10 shadow-xl ${className}`}>{children}</div>
 }
+
+// Períodos do Funcional que só listam horários (a noite tem dias diferentes e é montada à parte)
+const PERIODOS_DIURNOS = [
+  { chave: 'manha', icone: 'fa-regular fa-sun', titulo: 'Período da Manhã (Seg a Sex)' },
+  { chave: 'tarde', icone: 'fa-solid fa-cloud-sun', titulo: 'Período da Tarde (Seg a Sex)' },
+]
 
 function CabecalhoCard({ icone, titulo, subtitulo, selo, seloDestaque }) {
   return (
@@ -61,15 +63,14 @@ export default function Horarios({ filtro, onFiltrar }) {
         </SectionHeader>
 
         {/* Filtros */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-10 sm:mb-12" role="tablist" aria-label="Filtrar por modalidade">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-10 sm:mb-12" role="group" aria-label="Filtrar por modalidade">
           {FILTROS.map((f) => {
             const ativo = filtro === f.id
             return (
               <button
                 key={f.id}
                 type="button"
-                role="tab"
-                aria-selected={ativo}
+                aria-pressed={ativo}
                 onClick={() => onFiltrar(f.id)}
                 className={`font-bold text-xs sm:text-sm uppercase tracking-wider px-4 sm:px-5 py-3 rounded-xl transition cursor-pointer ${
                   ativo ? 'bg-mv-green text-mv-black' : 'bg-mv-card text-gray-300 hover:text-white border border-white/10'
@@ -83,30 +84,21 @@ export default function Horarios({ filtro, onFiltrar }) {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
           {/* FUNCIONAL */}
-          <CardHorario categoria="funcional" visivel={mostra('funcional')}>
+          <CardHorario visivel={mostra('funcional')}>
             <CabecalhoCard icone="fa-fire" titulo="Funcional" subtitulo="Método Derrete • Segunda a Sexta" selo="Turmas Diárias" />
             <div className="space-y-4">
-              <div className="bg-mv-card p-4 rounded-xl border border-white/5">
-                <span className="text-xs font-bold uppercase tracking-wider text-gray-400 block mb-2">
-                  <i className="fa-regular fa-sun text-mv-green mr-1.5" /> Período da Manhã (Seg a Sex)
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {FUNCIONAL.manha.map((h) => (
-                    <span key={h} className={`${BADGE} text-base px-4 py-1.5 rounded-lg`}>{h}</span>
-                  ))}
+              {PERIODOS_DIURNOS.map((p) => (
+                <div key={p.chave} className="bg-mv-card p-4 rounded-xl border border-white/5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-gray-400 block mb-2">
+                    <i className={`${p.icone} text-mv-green mr-1.5`} /> {p.titulo}
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {FUNCIONAL[p.chave].map((h) => (
+                      <span key={h} className={`${BADGE} text-base px-4 py-1.5 rounded-lg`}>{h}</span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-
-              <div className="bg-mv-card p-4 rounded-xl border border-white/5">
-                <span className="text-xs font-bold uppercase tracking-wider text-gray-400 block mb-2">
-                  <i className="fa-solid fa-cloud-sun text-mv-green mr-1.5" /> Período da Tarde (Seg a Sex)
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {FUNCIONAL.tarde.map((h) => (
-                    <span key={h} className={`${BADGE} text-base px-4 py-1.5 rounded-lg`}>{h}</span>
-                  ))}
-                </div>
-              </div>
+              ))}
 
               <div className="bg-mv-card p-4 rounded-xl border border-white/5">
                 <span className="text-xs font-bold uppercase tracking-wider text-gray-400 block mb-3">
@@ -128,7 +120,7 @@ export default function Horarios({ filtro, onFiltrar }) {
           </CardHorario>
 
           {/* MUSCULAÇÃO */}
-          <CardHorario categoria="musculacao" visivel={mostra('musculacao')} className="flex flex-col justify-between">
+          <CardHorario visivel={mostra('musculacao')} className="flex flex-col justify-between">
             <div>
               <CabecalhoCard icone="fa-dumbbell" titulo="Musculação" subtitulo="Acesso Livre nos Turnos" selo="Seg a Sex" />
               <div className="space-y-4">
@@ -151,7 +143,7 @@ export default function Horarios({ filtro, onFiltrar }) {
           </CardHorario>
 
           {/* FUNCIONAL SOCCER */}
-          <CardHorario categoria="soccer" visivel={mostra('soccer')}>
+          <CardHorario visivel={mostra('soccer')}>
             <CabecalhoCard icone="fa-futbol" titulo="Funcional Soccer" subtitulo="Condicionamento Específico" selo="Seg a Sex" />
             <div className="space-y-3">
               {SOCCER.map((s) => (
@@ -167,7 +159,7 @@ export default function Horarios({ filtro, onFiltrar }) {
           </CardHorario>
 
           {/* HIIT */}
-          <CardHorario categoria="hiit" visivel={mostra('hiit')} className="flex flex-col justify-between">
+          <CardHorario visivel={mostra('hiit')} className="flex flex-col justify-between">
             <div>
               <CabecalhoCard icone="fa-stopwatch-20" titulo="HIIT Especial" subtitulo="Treino Rápido de 30 Minutos" selo="Sábados" seloDestaque />
               <div className="space-y-4">

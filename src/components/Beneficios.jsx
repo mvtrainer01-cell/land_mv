@@ -27,8 +27,9 @@ const ITENS = [
 
 export default function Beneficios() {
   return (
-    <section className="bg-mv-dark border-y border-white/10 py-8">
+    <section aria-labelledby="beneficios-titulo" className="bg-mv-dark border-y border-white/10 py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 id="beneficios-titulo" className="sr-only">Benefícios</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 items-stretch">
           {ITENS.map((item) => (
             <div
@@ -46,7 +47,7 @@ export default function Beneficios() {
                 <span className={`text-[11px] font-bold uppercase tracking-wider ${item.destaque ? 'text-mv-green' : 'text-gray-400'}`}>
                   {item.tag}
                 </span>
-                <h2 className="font-display font-bold text-lg text-white">{item.titulo}</h2>
+                <h3 className="font-display font-bold text-lg text-white">{item.titulo}</h3>
                 <p className="text-xs text-gray-400">{item.texto}</p>
               </div>
             </div>

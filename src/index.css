@@ -54,6 +54,14 @@
   animation: pulse-green 2.5s infinite;
 }
 
+/* Esconde a barra de rolagem do carrossel (a rolagem continua funcionando) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
   .whatsapp-pulse {

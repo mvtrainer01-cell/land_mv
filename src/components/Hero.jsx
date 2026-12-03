@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { LogoGrande, LogoMini } from './Logo.jsx'
 import { IMG_CAPA, IMG_SOBRE, MENSAGENS, whatsappLink } from '../data/contato.js'
+import { trocarAoFalhar } from '../lib/imagem.js'
 
 const LINKS = [
   { href: '#inicio', label: 'Início', mobile: 'Início' },
   { href: '#sobre', label: 'Sobre', mobile: 'Sobre o Vini' },
   { href: '#modalidades', label: 'Modalidades', mobile: 'Modalidades' },
   { href: '#horarios', label: 'Horários', mobile: 'Horários' },
+  { href: '#resultados', label: 'Resultados', mobile: 'Resultados' },
   { href: '#localizacao', label: 'Contato', mobile: 'Contato' },
 ]
 
@@ -106,9 +108,9 @@ export default function Hero() {
       {/* ===== LADO DIREITO: barra branca + verde + foto ===== */}
       <div className="w-full lg:w-1/2 flex flex-col relative min-h-[460px] sm:min-h-[600px] md:min-h-[640px] lg:min-h-screen">
         {/* Barra branca de navegação (desktop) */}
-        <nav aria-label="Navegação principal" className="hidden lg:flex items-center justify-between bg-white text-mv-black px-10 xl:px-14 h-24 shrink-0 z-30">
+        <nav aria-label="Navegação principal" className="hidden lg:flex items-center justify-between gap-3 bg-white text-mv-black px-7 xl:px-12 h-24 shrink-0 z-30">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="text-xs font-bold uppercase tracking-widest text-mv-black hover:text-mv-greenDark transition">
+            <a key={l.href} href={l.href} className="text-[11px] xl:text-xs font-bold uppercase tracking-wider xl:tracking-widest text-mv-black hover:text-mv-greenDark transition whitespace-nowrap">
               {l.label}
             </a>
           ))}
@@ -134,16 +136,8 @@ export default function Hero() {
           <div className="relative z-10 w-full h-full flex justify-center items-end mt-auto px-2 overflow-hidden">
             <img
               src={IMG_CAPA}
-              onError={(e) => {
-                const img = e.currentTarget
-                // 1ª falha: tenta a foto da seção "Sobre"; 2ª falha: esconde (sem ícone de imagem quebrada)
-                if (img.dataset.fallback) {
-                  img.style.visibility = 'hidden'
-                } else {
-                  img.dataset.fallback = '1'
-                  img.src = IMG_SOBRE
-                }
-              }}
+              // Sem a foto da capa, tenta a foto da seção "Sobre"; sem nenhuma, esconde
+              onError={trocarAoFalhar(IMG_SOBRE)}
               alt="Vinicius - Fundador e Personal Trainer da MV Trainer Método Derrete"
               fetchpriority="high"
               className="w-auto max-w-[96%] sm:max-w-[490px] lg:max-w-[540px] h-[440px] sm:h-[580px] md:h-[620px] lg:h-[min(680px,calc(100vh_-_8rem))] lg:min-h-[480px] object-cover object-[center_14%] scale-105 origin-bottom vini-hero-shadow select-none"

@@ -1,4 +1,5 @@
 import { IMG_PLACEHOLDER, IMG_SOBRE, MENSAGENS, whatsappLink } from '../data/contato.js'
+import { trocarAoFalhar } from '../lib/imagem.js'
 
 const PILARES = [
   {
@@ -25,10 +26,7 @@ export default function Sobre() {
               <div className="relative bg-mv-dark rounded-3xl overflow-hidden border-2 border-mv-black shadow-2xl">
                 <img
                   src={IMG_SOBRE}
-                  onError={(e) => {
-                    e.currentTarget.onerror = null
-                    e.currentTarget.src = IMG_PLACEHOLDER
-                  }}
+                  onError={trocarAoFalhar(IMG_PLACEHOLDER)}
                   alt="Vinicius - Fundador e Personal Trainer da MV Trainer"
                   loading="lazy"
                   className="w-full h-[380px] sm:h-[460px] object-cover object-top"
@@ -37,7 +35,7 @@ export default function Sobre() {
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-mv-green">Fundador &amp; Treinador</span>
-                      <h4 className="font-display font-bold text-xl text-white uppercase">Vinicius (Vini)</h4>
+                      <p className="font-display font-bold text-xl text-white uppercase">Vinicius (Vini)</p>
                     </div>
                     <span className="bg-mv-green text-mv-black text-xs font-bold px-3 py-1.5 rounded-lg">Educação Física</span>
                   </div>
@@ -71,7 +69,7 @@ export default function Sobre() {
                 <div key={p.titulo} className="bg-mv-card p-4 rounded-xl border border-white/10 flex items-start gap-3">
                   <i className={`fa-solid ${p.icone} text-mv-green text-xl mt-0.5`} />
                   <div>
-                    <h4 className="font-bold text-white text-sm">{p.titulo}</h4>
+                    <h3 className="font-bold text-white text-sm">{p.titulo}</h3>
                     <p className="text-xs text-gray-400 mt-1">{p.texto}</p>
                   </div>
                 </div>
