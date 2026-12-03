@@ -37,17 +37,15 @@ export const RESULTADOS = [
       'O treinamento na MV mudou a minha vida, eliminei 16 kg. Muito feliz com o resultado!',
     ],
   },
-  // Aguardando as fotos aluna-04-antes.jpg e aluna-04-depois.jpg em /public/images/resultados/.
-  // Quando estiverem lá, é só tirar os "//" do bloco abaixo.
-  // {
-  //   nome: 'Aluna MV Trainer',
-  //   detalhe: 'Eliminou 35 kg',
-  //   antes: '/images/resultados/aluna-04-antes.jpg',
-  //   depois: '/images/resultados/aluna-04-depois.jpg',
-  //   depoimento: [
-  //     'Comecei a treinar na MV Trainer sem gostar muito de academia, mas hoje ela faz parte da minha rotina! Encontrei treinos completos e variados, com musculação e funcional, em um ambiente seguro, profissional, acolhedor e familiar.',
-  //     'Além de cuidar da saúde e conquistar qualidade de vida, construí amizades especiais. Afinal, na MV, o treino vem acompanhado de boas conexões!',
-  //     'E quanto à minha evolução, não há palavras no mundo que possam expressar minha gratidão! Valeu por todo suporte, MV Trainer 💪🏻',
-  //   ],
-  // },
+  {
+    nome: 'Aluna MV Trainer',
+    detalhe: 'Eliminou 35 kg',
+    antes: '/images/resultados/aluna-04-antes.jpg',
+    depois: '/images/resultados/aluna-04-depois.jpg',
+    depoimento: [
+      'Comecei a treinar na MV Trainer sem gostar muito de academia, mas hoje ela faz parte da minha rotina! Encontrei treinos completos e variados, com musculação e funcional, em um ambiente seguro, profissional, acolhedor e familiar.',
+      'Além de cuidar da saúde e conquistar qualidade de vida, construí amizades especiais. Afinal, na MV, o treino vem acompanhado de boas conexões!',
+      'E quanto à minha evolução, não há palavras no mundo que possam expressar minha gratidão! Valeu por todo suporte, MV Trainer 💪🏻',
+    ],
+  },
 ]
