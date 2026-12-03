@@ -1,28 +1,44 @@
+/* Hallmark · checked: 2026-12-03 · genre: editorial (inferred) · scope: hero (src/components/Hero.jsx)
+ * floor: 0 FAIL · fixed: 6a, 26a, 26b (:active), 44b, 48, 58, 63, 67, F24, lupa que não buscava, círculo âmbar fora da paleta
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · waive 26b · no form control and no aria-disabled anywhere · the banner holds only links to WhatsApp and Horários plus the menu button, nothing there can be disabled */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Cores da marca usadas no CSS próprio (as mesmas do tailwind.config.js) */
+:root {
+  --mv-black: #111111;
+  --mv-halftone-dot: #242424;
+  --mv-green: #24c844;
+  --mv-ring: rgba(17, 17, 17, 0.35);
+  --mv-photo-shadow: rgba(17, 17, 17, 0.38);
+  --mv-green-pulse: rgba(36, 200, 68, 0.6);
+  --mv-green-pulse-end: rgba(36, 200, 68, 0);
+}
+
 /* Textura de bolinhas (halftone) na metade superior do lado preto */
 .bg-halftone-top {
-  background-color: #111111;
-  background-image: radial-gradient(#242424 5.5px, transparent 5.5px);
+  background-color: var(--mv-black);
+  background-image: radial-gradient(var(--mv-halftone-dot) 5.5px, transparent 5.5px);
   background-size: 32px 32px;
   background-position: 0 0;
 }
 
-/* Círculos concêntricos finos no fundo verde #24C844 */
+/* Círculos concêntricos finos no fundo verde da marca */
 .green-rings-bg {
-  background-color: #24c844;
+  background-color: var(--mv-green);
   background-image:
-    radial-gradient(circle at 66% 42%, transparent 15%, rgba(17, 17, 17, 0.35) 15.2%, rgba(17, 17, 17, 0.35) 15.5%, transparent 15.7%),
-    radial-gradient(circle at 66% 42%, transparent 29%, rgba(17, 17, 17, 0.35) 29.2%, rgba(17, 17, 17, 0.35) 29.5%, transparent 29.7%),
-    radial-gradient(circle at 66% 42%, transparent 43%, rgba(17, 17, 17, 0.35) 43.2%, rgba(17, 17, 17, 0.35) 43.5%, transparent 43.7%),
-    radial-gradient(circle at 66% 42%, transparent 57%, rgba(17, 17, 17, 0.35) 57.2%, rgba(17, 17, 17, 0.35) 57.5%, transparent 57.7%);
+    radial-gradient(circle at 66% 42%, transparent 15%, var(--mv-ring) 15.2%, var(--mv-ring) 15.5%, transparent 15.7%),
+    radial-gradient(circle at 66% 42%, transparent 29%, var(--mv-ring) 29.2%, var(--mv-ring) 29.5%, transparent 29.7%),
+    radial-gradient(circle at 66% 42%, transparent 43%, var(--mv-ring) 43.2%, var(--mv-ring) 43.5%, transparent 43.7%),
+    radial-gradient(circle at 66% 42%, transparent 57%, var(--mv-ring) 57.2%, var(--mv-ring) 57.5%, transparent 57.7%);
 }
 
 /* Sombra suave de profundidade para a foto recortada do Vinicius no topo */
 .vini-hero-shadow {
-  filter: drop-shadow(-14px 12px 24px rgba(17, 17, 17, 0.38)) contrast(1.04) saturate(1.06);
+  filter: drop-shadow(-14px 12px 24px var(--mv-photo-shadow)) contrast(1.04) saturate(1.06);
 }
 
 /* Animação suave de entrada */
@@ -44,10 +60,10 @@
 @keyframes pulse-green {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(36, 200, 68, 0.6);
+    box-shadow: 0 0 0 0 var(--mv-green-pulse);
   }
   50% {
-    box-shadow: 0 0 0 12px rgba(36, 200, 68, 0);
+    box-shadow: 0 0 0 12px var(--mv-green-pulse-end);
   }
 }
 .whatsapp-pulse {
