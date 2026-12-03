@@ -25,6 +25,7 @@ export const MUSCULACAO = [
 
 export const SOCCER = [
   { periodo: 'Manhã (Seg a Sex)', descricao: 'Turma Matinal', hora: '09:00' },
+  { periodo: 'Tarde (Seg a Sex)', descricao: 'Todos os dias', hora: '15:00' },
   { periodo: 'Noite', descricao: 'Segunda, Quarta e Sexta', hora: '18:00' },
   { periodo: 'Noite', descricao: 'Terça e Quinta', hora: '19:00' },
 ]
