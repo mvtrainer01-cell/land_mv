@@ -29,7 +29,7 @@ export default function Localizacao() {
     <section id="localizacao" className="py-20 sm:py-24 bg-mv-dark border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader tag="Venha nos visitar" titulo="Onde" destaque="Estamos" className="mb-14">
-          Fácil acesso no bairro São João em Betim. Venha fazer uma aula experimental ou faça check-in pelo seu TotalPass!
+          Fácil acesso no bairro São João em Betim. Venha fazer uma aula experimental ou faça check-in pelo seu TotalPass ou Wellhub!
         </SectionHeader>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
@@ -58,9 +58,10 @@ export default function Localizacao() {
                 <p className="text-xs text-gray-400 mt-0.5">Acompanhe treinos diários e resultados dos alunos</p>
               </ItemContato>
 
-              <ItemContato icone="fa-check-circle" titulo="Convênio TotalPass">
+              <ItemContato icone="fa-check-circle" titulo="Convênios TotalPass e Wellhub">
                 <p className="text-gray-300 text-sm mt-1">
-                  Aceitamos <strong className="text-mv-green">TotalPass</strong> a partir do plano <strong className="text-white">TP 1+</strong>.
+                  Aceitamos <strong className="text-mv-green">TotalPass</strong> a partir do plano <strong className="text-white">TP 1+</strong> e
+                  também <strong className="text-mv-green">Wellhub</strong>.
                 </p>
               </ItemContato>
             </div>

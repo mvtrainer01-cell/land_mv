@@ -2,10 +2,10 @@ const ITENS = [
   {
     icone: 'fa-id-card-clip',
     tag: 'Benefício Corporativo',
-    titulo: 'Aceitamos TotalPass',
+    titulo: 'Aceitamos TotalPass e Wellhub',
     texto: (
       <>
-        Disponível a partir do plano <strong className="text-white">TP 1+</strong>
+        TotalPass a partir do plano <strong className="text-white">TP 1+</strong>. Também atendemos <strong className="text-white">Wellhub</strong>.
       </>
     ),
     destaque: true,
