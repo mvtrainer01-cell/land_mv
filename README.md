@@ -17,7 +17,7 @@ Coloque em `public/images/`:
 | Arquivo | Onde aparece |
 | --- | --- |
 | `vinicius-capa.png` | Foto do topo (ideal: recortada, fundo transparente) |
-| `vinicius-sobre.jpeg` | Seção "Sobre o Vini" (também é usada no topo se a capa faltar) |
+| `vinicius-sobre.jpeg` | Seção "Sobre o Marcos Vinícius" (também é usada no topo se a capa faltar) |
 
 ## Onde editar
 

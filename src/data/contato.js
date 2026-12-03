@@ -19,16 +19,16 @@ export function whatsappLink(mensagem) {
 }
 
 export const MENSAGENS = {
-  menu: 'Olá Vini! Vim pelo site e quero conhecer a MV Trainer!',
-  musculacao: 'Olá Vini! Tenho interesse na Musculação da MV Trainer!',
-  hiit: 'Olá Vini! Quero participar do HIIT de sábado na MV Trainer!',
-  sobre: 'Olá Vini! Gostaria de conversar sobre os treinos na MV Trainer!',
+  menu: 'Olá Marcos Vinícius! Vim pelo site e quero conhecer a MV Trainer!',
+  musculacao: 'Olá Marcos Vinícius! Tenho interesse na Musculação da MV Trainer!',
+  hiit: 'Olá Marcos Vinícius! Quero participar do HIIT de sábado na MV Trainer!',
+  sobre: 'Olá Marcos Vinícius! Gostaria de conversar sobre os treinos na MV Trainer!',
   visita: 'Olá! Quero agendar uma visita na MV Trainer em Betim!',
-  flutuante: 'Olá Vini! Vim pelo site da MV Trainer e quero agendar um treino!',
+  flutuante: 'Olá Marcos Vinícius! Vim pelo site da MV Trainer e quero agendar um treino!',
 }
 
 // Imagens (coloque os arquivos em /public/images)
 export const IMG_CAPA = '/images/vinicius-capa.png'
 export const IMG_SOBRE = '/images/vinicius-sobre.jpeg'
 export const IMG_PLACEHOLDER =
-  'https://placehold.co/600x700/161616/24C844?text=Vinicius+%7C+Educa%C3%A7%C3%A3o+F%C3%ADsica'
+  'https://placehold.co/600x700/161616/24C844?text=Marcos+Vin%C3%ADcius+%7C+Educa%C3%A7%C3%A3o+F%C3%ADsica'

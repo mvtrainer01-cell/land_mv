@@ -40,7 +40,7 @@ export default function Footer() {
           <p className="text-xs text-gray-500 md:text-right">
             © {ano} MV Trainer. Todos os direitos reservados.
             <br />
-            Prof. Vinicius • Educação Física.
+            Prof. Marcos Vinícius • Educação Física.
           </p>
         </div>
       </div>

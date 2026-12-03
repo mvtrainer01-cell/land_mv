@@ -5,7 +5,7 @@ import { trocarAoFalhar } from '../lib/imagem.js'
 
 const LINKS = [
   { href: '#inicio', label: 'Início', mobile: 'Início' },
-  { href: '#sobre', label: 'Sobre', mobile: 'Sobre o Vini' },
+  { href: '#sobre', label: 'Sobre', mobile: 'Sobre o Marcos Vinícius' },
   { href: '#modalidades', label: 'Modalidades', mobile: 'Modalidades' },
   { href: '#horarios', label: 'Horários', mobile: 'Horários' },
   { href: '#resultados', label: 'Resultados', mobile: 'Resultados' },
@@ -150,7 +150,7 @@ export default function Hero() {
               src={IMG_CAPA}
               // Sem a foto da capa, tenta a foto da seção "Sobre"; sem nenhuma, esconde
               onError={trocarAoFalhar(IMG_SOBRE)}
-              alt="Vinicius - Fundador e Personal Trainer da MV Trainer Método Derrete"
+              alt="Marcos Vinícius - Fundador e Personal Trainer da MV Trainer Método Derrete"
               fetchpriority="high"
               className="w-auto max-w-[96%] sm:max-w-[490px] lg:max-w-[540px] h-[440px] sm:h-[580px] md:h-[620px] lg:h-[min(680px,calc(100svh_-_8rem))] lg:min-h-[480px] object-cover object-[center_14%] scale-105 origin-bottom vini-hero-shadow select-none"
             />

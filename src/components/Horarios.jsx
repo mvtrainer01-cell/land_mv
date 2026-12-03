@@ -136,7 +136,7 @@ export default function Horarios({ filtro, onFiltrar }) {
               </div>
             </div>
             <CtaCard
-              texto="Treino acompanhado pelo Prof. Vinicius para evoluir com segurança."
+              texto="Treino acompanhado pelo Prof. Marcos Vinícius para evoluir com segurança."
               href={whatsappLink(MENSAGENS.musculacao)}
               label="Agendar"
             />

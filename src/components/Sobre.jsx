@@ -27,7 +27,7 @@ export default function Sobre() {
                 <img
                   src={IMG_SOBRE}
                   onError={trocarAoFalhar(IMG_PLACEHOLDER)}
-                  alt="Vinicius - Fundador e Personal Trainer da MV Trainer"
+                  alt="Marcos Vinícius - Fundador e Personal Trainer da MV Trainer"
                   loading="lazy"
                   className="w-full h-[380px] sm:h-[460px] object-cover object-top"
                 />
@@ -35,7 +35,7 @@ export default function Sobre() {
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-mv-green">Fundador &amp; Treinador</span>
-                      <p className="font-display font-bold text-xl text-white uppercase">Vinicius (Vini)</p>
+                      <p className="font-display font-bold text-xl text-white uppercase">Marcos Vinícius</p>
                     </div>
                     <span className="bg-mv-green text-mv-black text-xs font-bold px-3 py-1.5 rounded-lg">Educação Física</span>
                   </div>
@@ -57,7 +57,7 @@ export default function Sobre() {
                 acolhedor, motivador e focado em transformação real — longe daquela academia impessoal onde você treina sem orientação.
               </p>
               <p>
-                À frente da academia está o <strong className="text-white">Vinicius (Vini)</strong>, profissional{' '}
+                À frente da academia está o <strong className="text-white">Marcos Vinícius</strong>, profissional{' '}
                 <strong className="text-mv-green">formado em Educação Física</strong> e idealizador do <strong className="text-white">Método Derrete</strong>.
                 Com conhecimento técnico aliado à prática intensa, ele acompanha de perto cada aluno, ajustando exercícios, cargas e ritmo para garantir
                 evolução constante com segurança.
@@ -83,7 +83,7 @@ export default function Sobre() {
               className="w-full sm:w-auto justify-center inline-flex items-center gap-3 bg-mv-green hover:bg-mv-greenHover text-mv-black font-display font-bold uppercase tracking-wider px-6 sm:px-8 py-4 rounded-xl shadow-lg shadow-mv-green/20 transition"
             >
               <i className="fa-brands fa-whatsapp text-xl" />
-              Falar direto com o Vini
+              Falar direto com Marcos Vinícius
             </a>
           </div>
         </div>
